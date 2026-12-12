@@ -33,15 +33,23 @@ int _printf(const char *format, ...)
 
 	if (format == NULL)
 		return (-1);
+
 	va_start(args, format);
 	i = 0;
 	count = 0;
+
 	while (format[i] != '\0')
 	{
-		if (format[i] == '%' && format[i + 1] != '\0')
-			result = print_format(format[++i], args);
+		if (format[i] == '%')
+		{
+			if (format[i + 1] == '\0')
+				break;
+			i++;
+			result = print_format(format[i], args);
+		}
 		else
 			result = write(1, &format[i], 1);
+
 		if (result == -1)
 		{
 			va_end(args);
@@ -50,6 +58,7 @@ int _printf(const char *format, ...)
 		count += result;
 		i++;
 	}
+
 	va_end(args);
 	return (count);
 }
