@@ -43,7 +43,10 @@ int _printf(const char *format, ...)
 		if (format[i] == '%')
 		{
 			if (format[i + 1] == '\0')
-				break;
+			{
+				va_end(args);
+				return (-1);
+			}
 			i++;
 			result = print_format(format[i], args);
 		}
